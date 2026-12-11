@@ -190,8 +190,30 @@
   }
 }
 /* Printing: hide everything in <body> except the invoice copy that InvoicePrint adds. */
+/* Printing and Save as PDF: only the copy marked data-print is on paper (the invoice, the ledger). */
 @media print {
-  body > :not([data-print-invoice]) {
+  body > :not([data-print]) {
     display: none !important;
+  }
+  [data-print] [data-slot='table-container'] {
+    overflow: visible;
+  }
+  [data-print] tr {
+    break-inside: avoid;
+  }
+}
+
+[data-print-page='ledger'] {
+  page: ledger;
+}
+
+@page ledger {
+  size: A4;
+  margin: 14mm 12mm 16mm;
+  @bottom-right {
+    content: 'Page ' counter(page) ' of ' counter(pages);
+    font-family: var(--font-sans);
+    font-size: 9pt;
+    color: var(--muted-foreground);
   }
 }

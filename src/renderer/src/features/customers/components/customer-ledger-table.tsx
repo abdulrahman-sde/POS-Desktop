@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Receipt } from 'reicon-react'
 
 import { useInvoices } from '@/features/sales/hooks/use-invoices'
+import { PaymentDialog } from '@/features/payments/components/payment-dialog'
 import { useInvoiceViewer } from '@/app/providers/invoice-viewer-context'
 import { BalanceAmount } from '@/components/shared/balance-amount'
 import { EmptyState } from '@/components/shared/empty-state'
@@ -28,6 +30,7 @@ const kindBadge = {
 export function CustomerLedgerTable({ entries }: { entries: LedgerEntry[] }): React.JSX.Element {
   const invoices = useInvoices()
   const { openInvoice } = useInvoiceViewer()
+  const [paymentId, setPaymentId] = useState<string | null>(null)
 
   return (
     <Card className="gap-0 px-3 py-1">
@@ -65,11 +68,13 @@ export function CustomerLedgerTable({ entries }: { entries: LedgerEntry[] }): Re
                   <TableCell className="whitespace-normal">
                     <div className="flex flex-col items-start gap-0.5">
                       <span className="flex flex-wrap items-center gap-2">
-                        {entry.orderId ? (
+                        {entry.kind !== 'opening' ? (
                           <Button
                             variant="link"
                             className="h-auto p-0 text-left whitespace-normal text-foreground"
-                            onClick={() => openInvoice(entry.orderId!)}
+                            onClick={() =>
+                              entry.orderId ? openInvoice(entry.orderId) : setPaymentId(entry.id)
+                            }
                           >
                             {entry.description}
                           </Button>
@@ -96,6 +101,7 @@ export function CustomerLedgerTable({ entries }: { entries: LedgerEntry[] }): Re
           </TableBody>
         </Table>
       )}
+      <PaymentDialog paymentId={paymentId} onClose={() => setPaymentId(null)} />
     </Card>
   )
 }

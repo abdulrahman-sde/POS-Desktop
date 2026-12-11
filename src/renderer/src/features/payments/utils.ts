@@ -1,5 +1,8 @@
 import { paymentMethodLabels, type Order, type PaymentMethod } from '@/features/sales/types'
 import { orderTotal } from '@/features/sales/utils'
+import type { Customer } from '@/features/customers/types'
+import type { ShopSettings } from '@/features/settings/types'
+import { formatCurrency, formatDate } from '@/lib/format'
 import type { Payment } from './types'
 
 // One line of money received: either paid when the sale was made, or paid later.
@@ -43,4 +46,22 @@ export function buildReceipts(orders: Order[], payments: Payment[]): Receipt[] {
 
 export function receiptMethodLabel(receipt: Receipt): string {
   return paymentMethodLabels[receipt.method]
+}
+
+// The message that WhatsApp opens with after a payment, ready to send.
+export function buildPaymentMessage(
+  payment: Payment,
+  customer: Customer | undefined,
+  owedAfter: number,
+  settings: ShopSettings
+): string {
+  return [
+    `Assalam o Alaikum ${customer?.name ?? ''},`.replace(' ,', ','),
+    '',
+    `We have received your payment of ${formatCurrency(payment.amount)} (${paymentMethodLabels[payment.method]}) on ${formatDate(payment.date)}. Thank you!`,
+    '',
+    owedAfter > 0 ? `Remaining to pay: ${formatCurrency(owedAfter)}` : 'Nothing due now.',
+    '',
+    `${settings.shopName} - ${settings.phone}`
+  ].join('\n')
 }

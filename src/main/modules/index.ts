@@ -4,6 +4,7 @@ import { registerCategoriesIpc } from './categories/categories.ipc'
 import { registerCustomersIpc } from './customers/customers.ipc'
 import { registerDeletedIpc } from './deleted/deleted.ipc'
 import { registerPaymentsIpc } from './payments/payments.ipc'
+import { registerPrintIpc } from '../print/print.ipc'
 import { registerProductsIpc } from './products/products.ipc'
 import { registerPurchasesIpc } from './purchases/purchases.ipc'
 import { registerSalesIpc } from './sales/sales.ipc'
@@ -18,6 +19,7 @@ export function registerAllIpc(): void {
   registerCustomersIpc()
   registerDeletedIpc()
   registerPaymentsIpc()
+  registerPrintIpc()
   registerProductsIpc()
   registerPurchasesIpc()
   registerSalesIpc()

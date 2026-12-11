@@ -13,6 +13,11 @@ export function formatCurrency(amount: number): string {
   return `${value < 0 ? '-' : ''}Rs ${format.format(Math.abs(value))}`
 }
 
+// A money amount without "Rs", for tables whose heading already says what the column is.
+export function formatAmount(amount: number): string {
+  return formatCurrency(amount).replace('Rs ', '')
+}
+
 export function formatDate(iso: string): string {
   return format(parseISO(iso), 'dd MMM yyyy')
 }

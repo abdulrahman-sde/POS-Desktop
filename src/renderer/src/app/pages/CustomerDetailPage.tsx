@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AngleLeft, Edit, Receipt, TickCircle, Users, Wallet } from 'reicon-react'
+import { AngleLeft, BookOpen, Edit, Receipt, TickCircle, Users, Wallet } from 'reicon-react'
 import { Link, useNavigate, useParams } from 'react-router'
 
 import { useSettings } from '@/features/settings/hooks/use-settings'
@@ -16,6 +16,7 @@ import { StatCard, toneClasses } from '@/components/shared/stat-card'
 import { WhatsAppButton } from '@/components/shared/whatsapp-button'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { CreateLedgerDialog } from '@/features/customers/components/create-ledger-dialog'
 import { CustomerDeleteDialog } from '@/features/customers/components/customer-delete-dialog'
 import { CustomerFormDialog } from '@/features/customers/components/customer-form-dialog'
 import { CustomerLedgerTable } from '@/features/customers/components/customer-ledger-table'
@@ -34,6 +35,7 @@ export function CustomerDetailPage(): React.JSX.Element {
   const [paymentOpen, setPaymentOpen] = useState(false)
   const [editOpen, setEditOpen] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
+  const [ledgerOpen, setLedgerOpen] = useState(false)
   const navigate = useNavigate()
 
   const customer = customers.find((item) => item.id === id)
@@ -76,22 +78,29 @@ export function CustomerDetailPage(): React.JSX.Element {
       <PageHeader
         title={customer.name}
         description={[customer.phone, customer.address].filter(Boolean).join(' · ') || undefined}
+        titleAction={
+          <Button variant="ghost" size="sm" onClick={() => setEditOpen(true)}>
+            <Edit data-icon="inline-start" />
+            Edit
+          </Button>
+        }
         actions={
           <>
-            <Button onClick={() => setPaymentOpen(true)}>
-              <Wallet data-icon="inline-start" />
-              Receive payment
-            </Button>
             {owed > 0 ? (
               <WhatsAppButton
                 phone={customer.phone}
                 message={buildReminderMessage(customer, owed, settings)}
                 label="Remind on WhatsApp"
+                iconOnly
               />
             ) : null}
-            <Button variant="outline" onClick={() => setEditOpen(true)}>
-              <Edit data-icon="inline-start" />
-              Edit
+            <Button variant="outline" onClick={() => setLedgerOpen(true)}>
+              <BookOpen data-icon="inline-start" />
+              Create ledger
+            </Button>
+            <Button onClick={() => setPaymentOpen(true)}>
+              <Wallet data-icon="inline-start" />
+              Receive payment
             </Button>
           </>
         }
@@ -155,6 +164,7 @@ export function CustomerDetailPage(): React.JSX.Element {
             : undefined
         }
       />
+      <CreateLedgerDialog customer={customer} open={ledgerOpen} onOpenChange={setLedgerOpen} />
       <CustomerDeleteDialog
         customer={customer}
         open={deleteOpen}

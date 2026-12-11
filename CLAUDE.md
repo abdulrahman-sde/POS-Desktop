@@ -56,7 +56,7 @@ Components never fetch or save directly. Every module is in the database: catego
 ## Plain language (the shop owner is not technical)
 
 Write every label, hint, button and message in simple everyday words. No accounting or software jargon. Use these words consistently:
-- "Owes you" / "Nothing due" (never "balance", "outstanding", "settled", "receivable")
+- "Owes you" / "Nothing due" on the app's screens. The customer ledger uses the words the owner knows from his old printed statements: "Previous Balance", "Receivable Amt", "Balance C/F", "Balance".
 - "Not paid" / "Part paid" / "Paid" for invoice status
 - "Money received" (never "paid now", "advance" or "credit sale"); "Still to pay" / "Remaining to pay" (never "balance due"). The Money received field starts at 0; a walk-in customer must pay the full amount before the invoice can be created
 - "Receive payment" (never "record payment"); "Cost price" for what the shop paid (the owner uses this word); "Item code" (never "SKU")
@@ -141,6 +141,14 @@ Keep it small so the cart gets the room: Customer, then Discount and Money recei
 ## Customer table
 
 One line per invoice (Bill, and the money received when buying on the SAME line) plus one line per later payment. The last column is **Total owed**: the customer's whole account after that line (goes up by the bill, down by money received). The newest line equals the "Owes you" card. The invoice status chip is the invoice's own current status (a later payment can make an old invoice Paid), which is why it can differ from Total owed on that line.
+
+Clicking an invoice line opens the invoice; clicking a payment line opens the **Payment receipt** pop-up (`features/payments/components/payment-dialog.tsx`, laid out like the invoice): who paid, Money received, method and note, Owed before this payment, Remaining to pay after it, with **Print** and **Send on WhatsApp** (`buildPaymentMessage` in `features/payments/utils.ts`).
+
+## Customer ledger
+
+**Create ledger** on the customer page (`features/customers/components/create-ledger-dialog.tsx`) opens a pop-up: quick picks (This month, Last month, This year, All time) and From / To dates, then the ledger in the same pop-up with **Change dates**, **Print** and **Save as PDF**. The ledger (`ledger-document.tsx`, worked out by `buildStatement` in `features/customers/utils.ts`) is a printed-statement layout: the app logo, shop name, address and phone on separate lines, the dates and "Printed on" at the top right, a line under that header, the customer (name, address, phone, no ID) with **Receivable Amt** (what he owes today), then a boxed table: Date, Details, Bill, Received, Balance. It starts with **Previous Balance** (what he owed before the From date, including Owes you from before) and ends with **Total** and **Balance C/F**. Each invoice lists its items in small grey text ("LCD Vivo Y20, 1 @ 1,650 = 1,650"). **Save as PDF** is `print:savePdf` (`main/print/print.ipc.ts`): the Save window, then Electron's `printToPDF` of the print layout. Printing: a copy marked `data-print` sits in `<body>` (`ledger-print.tsx`, like `invoice-print.tsx`); the print rule in `index.css` hides everything else. The ledger uses the named page `@page ledger` there (A4, margins, "Page 1 of 2" at the bottom right); table headings repeat on every page and a row is never split.
+
+On the customer page header, Edit is a small button beside the name; the actions on the right are a square WhatsApp logo button (reminder, label on hover; `WhatsAppButton iconOnly`, logo in `whatsapp-icon.tsx`), Create ledger (outline), then Receive payment (the only solid button).
 
 ## Backup
 

@@ -8,7 +8,7 @@ export function InvoicePrint(
   props: React.ComponentProps<typeof InvoiceDocument>
 ): React.ReactPortal {
   return createPortal(
-    <div data-print-invoice className="hidden bg-background p-8 print:block">
+    <div data-print className="hidden bg-background p-8 print:block">
       <InvoiceDocument {...props} />
     </div>,
     document.body

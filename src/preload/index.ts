@@ -7,6 +7,7 @@ import { categoriesPreload } from './modules/categories'
 import { customersPreload } from './modules/customers'
 import { deletedPreload } from './modules/deleted'
 import { paymentsPreload } from './modules/payments'
+import { printPreload } from './modules/print'
 import { productsPreload } from './modules/products'
 import { purchasesPreload } from './modules/purchases'
 import { salesPreload } from './modules/sales'
@@ -25,6 +26,7 @@ export const api = {
   customers: customersPreload,
   deleted: deletedPreload,
   payments: paymentsPreload,
+  print: printPreload,
   products: productsPreload,
   purchases: purchasesPreload,
   sales: salesPreload,

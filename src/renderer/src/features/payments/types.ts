@@ -1,5 +1,7 @@
 import type { Payment } from '@shared/payments/types'
+import type { Customer } from '@/features/customers/types'
 import type { PaymentMethod } from '@/features/sales/types'
+import type { ShopSettings } from '@/features/settings/types'
 
 export type { Payment }
 
@@ -24,4 +26,22 @@ export type RecordPaymentDialogProps = {
 export type PaymentFormProps = {
   customerId?: string
   onDone: () => void
+}
+
+export type PaymentDialogProps = {
+  paymentId: string | null // the dialog is open while this is set
+  onClose: () => void
+}
+
+export type PaymentBodyProps = {
+  paymentId: string
+  onClose: () => void
+}
+
+export type PaymentDocumentProps = {
+  payment: Payment
+  customer: Customer | undefined
+  owedBefore: number
+  owedAfter: number
+  settings: ShopSettings
 }
